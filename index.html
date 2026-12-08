@@ -21,6 +21,86 @@
   <!-- Neve em Camadas -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
+  <!-- Decorações Laterais Natalinas (100% SVG Vetorial) -->
+  <div class="side-decorations" aria-hidden="true">
+    <!-- Ornamentos pendentes superiores -->
+    <svg class="hanging-ornament ornament-left" viewBox="0 0 90 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="34" y1="0" x2="34" y2="122" stroke="#F3C86B" stroke-width="0.9" stroke-opacity="0.35" />
+      <circle cx="34" cy="134" r="11" fill="#0D1E38" stroke="#F3C86B" stroke-width="1.1" stroke-opacity="0.65" />
+      <circle cx="34" cy="134" r="4" fill="#F3C86B" fill-opacity="0.75" />
+
+      <line x1="68" y1="0" x2="68" y2="76" stroke="#F3C86B" stroke-width="0.8" stroke-opacity="0.28" />
+      <path d="M68 82L70.2 89.8L78 92L70.2 94.2L68 102L65.8 94.2L58 92L65.8 89.8L68 82Z" fill="#F3C86B" fill-opacity="0.8" />
+    </svg>
+
+    <svg class="hanging-ornament ornament-right" viewBox="0 0 90 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="22" y1="0" x2="22" y2="86" stroke="#F3C86B" stroke-width="0.8" stroke-opacity="0.28" />
+      <path d="M22 92L24 99L31 101L24 103L22 110L20 103L13 101L20 99L22 92Z" fill="#F3C86B" fill-opacity="0.8" />
+
+      <line x1="56" y1="0" x2="56" y2="138" stroke="#F3C86B" stroke-width="0.9" stroke-opacity="0.35" />
+      <circle cx="56" cy="150" r="12" fill="#0D1E38" stroke="#F3C86B" stroke-width="1.1" stroke-opacity="0.65" />
+      <circle cx="56" cy="150" r="4.5" fill="#D93848" fill-opacity="0.85" />
+    </svg>
+
+    <!-- Floresta de Pinheiros Esquerda -->
+    <svg class="pine-cluster pine-left" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pineGradLeft1" x1="90" y1="80" x2="90" y2="420" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#132B4F" />
+          <stop offset="100%" stop-color="#060E1A" />
+        </linearGradient>
+        <linearGradient id="pineGradLeft2" x1="185" y1="160" x2="185" y2="420" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0E213E" />
+          <stop offset="100%" stop-color="#060E1A" />
+        </linearGradient>
+      </defs>
+
+      <path d="M90 78L36 184H64L22 276H54L10 385H170L126 276H158L116 184H144L90 78Z" fill="url(#pineGradLeft1)" stroke="#F3C86B" stroke-width="1" stroke-opacity="0.24" />
+      <path d="M90 64L92 71L99 73L92 75L90 82L88 75L81 73L88 71L90 64Z" fill="#F3C86B" fill-opacity="0.85" />
+
+      <path d="M192 168L148 252H172L136 326H162L126 420H258L222 326H248L212 252H236L192 168Z" fill="url(#pineGradLeft2)" stroke="#F3C86B" stroke-width="0.9" stroke-opacity="0.18" />
+
+      <path d="M24 235L-12 310H8L-22 420H72L42 310H62L24 235Z" fill="#09162B" stroke="#F3C86B" stroke-width="0.8" stroke-opacity="0.15" />
+
+      <circle class="tree-light l1" cx="76" cy="155" r="2.2" fill="#F3C86B" />
+      <circle class="tree-light l2" cx="108" cy="215" r="2.4" fill="#FFF3C4" />
+      <circle class="tree-light l3" cx="62" cy="255" r="2" fill="#FF6B78" />
+      <circle class="tree-light l4" cx="118" cy="312" r="2.5" fill="#F3C86B" />
+      <circle class="tree-light l2" cx="182" cy="238" r="2" fill="#F3C86B" />
+      <circle class="tree-light l1" cx="206" cy="296" r="2.2" fill="#FFF3C4" />
+      <circle class="tree-light l3" cx="174" cy="348" r="2" fill="#F3C86B" />
+    </svg>
+
+    <!-- Floresta de Pinheiros Direita -->
+    <svg class="pine-cluster pine-right" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pineGradRight1" x1="230" y1="88" x2="230" y2="420" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#132B4F" />
+          <stop offset="100%" stop-color="#060E1A" />
+        </linearGradient>
+        <linearGradient id="pineGradRight2" x1="130" y1="175" x2="130" y2="420" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0E213E" />
+          <stop offset="100%" stop-color="#060E1A" />
+        </linearGradient>
+      </defs>
+
+      <path d="M230 88L176 192H204L162 282H194L150 390H310L266 282H298L256 192H284L230 88Z" fill="url(#pineGradRight1)" stroke="#F3C86B" stroke-width="1" stroke-opacity="0.24" />
+      <path d="M230 74L232 81L239 83L232 85L230 92L228 85L221 83L228 81L230 74Z" fill="#F3C86B" fill-opacity="0.85" />
+
+      <path d="M128 176L84 258H108L72 332H98L62 420H194L158 332H184L148 258H172L128 176Z" fill="url(#pineGradRight2)" stroke="#F3C86B" stroke-width="0.9" stroke-opacity="0.18" />
+
+      <path d="M294 242L258 314H278L248 420H342L312 314H332L294 242Z" fill="#09162B" stroke="#F3C86B" stroke-width="0.8" stroke-opacity="0.15" />
+
+      <circle class="tree-light l2" cx="242" cy="162" r="2.2" fill="#F3C86B" />
+      <circle class="tree-light l1" cx="212" cy="224" r="2.4" fill="#FFF3C4" />
+      <circle class="tree-light l4" cx="256" cy="266" r="2" fill="#FF6B78" />
+      <circle class="tree-light l3" cx="204" cy="318" r="2.5" fill="#F3C86B" />
+      <circle class="tree-light l1" cx="136" cy="244" r="2" fill="#F3C86B" />
+      <circle class="tree-light l3" cx="114" cy="302" r="2.2" fill="#FFF3C4" />
+      <circle class="tree-light l2" cx="144" cy="354" r="2" fill="#F3C86B" />
+    </svg>
+  </div>
+
   <!-- Botão Flutuante de Música -->
   <button id="music-toggle" class="music-pill" aria-label="Alternar trilha sonora de Natal">
     <span class="eq-bars" aria-hidden="true">
@@ -33,20 +113,17 @@
 
   <!-- Hero com Voo do Fusca + Chuva de Estrelas -->
   <header class="hero" id="hero-stage">
-    <!-- Canvas dedicado ao rastro dourado e estrelas finas caindo sobre o texto -->
     <canvas id="magic-trail-canvas" aria-hidden="true"></canvas>
 
     <!-- Fusca Trenó 100% Vetorial (SVG) -->
     <div id="flying-fusca" class="flying-fusca" aria-hidden="true">
       <svg viewBox="0 0 210 110" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <!-- Feixe do farol -->
           <linearGradient id="headlightBeam" x1="142" y1="68" x2="208" y2="62" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.85"/>
             <stop offset="45%" stop-color="#F3C86B" stop-opacity="0.32"/>
             <stop offset="100%" stop-color="#F3C86B" stop-opacity="0"/>
           </linearGradient>
-          <!-- Pintura Azul Metálica do Fusca -->
           <linearGradient id="fuscaBodyGrad" x1="30" y1="36" x2="145" y2="82" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#4A90E2"/>
             <stop offset="50%" stop-color="#255FA8"/>
@@ -58,24 +135,18 @@
           </radialGradient>
         </defs>
 
-        <!-- Aura dourada ao redor do carro -->
         <ellipse cx="88" cy="60" rx="65" ry="36" fill="url(#fuscaAura)"/>
-
-        <!-- Feixe de luz do farol -->
         <polygon points="141,65 208,46 208,84 141,72" fill="url(#headlightBeam)"/>
 
         <!-- Bagageiro no teto + Doces e Presentes -->
         <g class="roof-rack">
-          <!-- Bengala doce (Candy Cane) -->
           <path d="M66 36V23C66 19.5 71 19.5 71 23" stroke="#FF4D5E" stroke-width="2.6" stroke-linecap="round"/>
           <path d="M66 31V27" stroke="#FFFFFF" stroke-width="2.6"/>
-          <!-- Caixas de doces e presentes -->
           <rect x="72" y="24" width="13" height="12" rx="2" fill="#D93848" stroke="#F3C86B" stroke-width="0.9"/>
           <line x1="78.5" y1="24" x2="78.5" y2="36" stroke="#F3C86B" stroke-width="1.2"/>
           <rect x="86" y="21" width="12" height="15" rx="2" fill="#2E8B57" stroke="#F3C86B" stroke-width="0.9"/>
           <line x1="92" y1="21" x2="92" y2="36" stroke="#F3C86B" stroke-width="1.2"/>
           <rect x="99" y="26" width="11" height="10" rx="2" fill="#F3C86B"/>
-          <!-- Grade do bagageiro -->
           <line x1="65" y1="36" x2="112" y2="36" stroke="#F3C86B" stroke-width="1.5" stroke-linecap="round"/>
           <line x1="70" y1="36" x2="68" y2="39" stroke="#F3C86B" stroke-width="1.3"/>
           <line x1="107" y1="36" x2="109" y2="39" stroke="#F3C86B" stroke-width="1.3"/>
@@ -88,7 +159,7 @@
         <path d="M59 52C63 43 72 39 85 39V52H59Z" fill="#0B182B" fill-opacity="0.82" stroke="#8AB8F0" stroke-width="0.7" stroke-opacity="0.4"/>
         <path d="M89 39C101 39 110 43 114 52H89V39Z" fill="#0B182B" fill-opacity="0.82" stroke="#8AB8F0" stroke-width="0.7" stroke-opacity="0.4"/>
 
-        <!-- Pisca-pisca natalino na lateral -->
+        <!-- Pisca-pisca natalino -->
         <circle cx="48" cy="60" r="1.4" fill="#FF5964"/>
         <circle cx="62" cy="58" r="1.4" fill="#F3C86B"/>
         <circle cx="78" cy="57" r="1.4" fill="#4ADE80"/>
@@ -96,15 +167,15 @@
         <circle cx="110" cy="58" r="1.4" fill="#F3C86B"/>
         <circle cx="124" cy="60" r="1.4" fill="#4ADE80"/>
 
-        <!-- Para-choques cromados -->
+        <!-- Para-choques -->
         <rect x="27" y="74" width="10" height="4" rx="2" fill="#E6EEF8"/>
         <rect x="138" y="74" width="10" height="4" rx="2" fill="#E6EEF8"/>
 
-        <!-- Farol dianteiro brilhante -->
+        <!-- Farol -->
         <circle cx="141" cy="68" r="3.6" fill="#FFF9DB"/>
         <circle cx="141" cy="68" r="7" fill="#F3C86B" fill-opacity="0.45"/>
 
-        <!-- Rodas com calota clássica -->
+        <!-- Rodas -->
         <circle cx="57.5" cy="78" r="10.5" fill="#091322" stroke="#D9E4F5" stroke-width="1.6"/>
         <circle cx="57.5" cy="78" r="4.5" fill="#F3C86B" fill-opacity="0.85"/>
         <circle cx="116.5" cy="78" r="10.5" fill="#091322" stroke="#D9E4F5" stroke-width="1.6"/>
@@ -134,6 +205,7 @@
   </header>
 
   <main>
+    <!-- Seção Missão -->
     <section id="missao" class="section">
       <div class="container">
         <div class="glass-card spotlight-card reveal">
@@ -176,6 +248,66 @@
       </div>
     </section>
 
+    <!-- Seção Instagram Oficial do Fusca -->
+    <section id="instagram" class="section">
+      <div class="container">
+        <a
+          href="https://www.instagram.com/fus.catrovaoazul?knvt=Y2t4c3B1bnh4Zmdu"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-card spotlight-card insta-showcase reveal"
+          aria-label="Seguir @fus.catrovaoazul no Instagram"
+        >
+          <div class="insta-left">
+            <div class="insta-story-ring">
+              <div class="insta-avatar">
+                <svg viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M18 54C18 44 25 38 34 37C39 26 50 21 62 21C75 21 85 26 90 37C99 38 106 44 106 54V58H95C95 51.5 90 46.5 83.5 46.5C77 46.5 72 51.5 72 58H48C48 51.5 43 46.5 36.5 46.5C30 46.5 25 51.5 25 58H18V54Z" fill="#255FA8" stroke="#F3C86B" stroke-width="2.2"/>
+                  <circle cx="36.5" cy="58" r="8" fill="#0B182B" stroke="#F3C86B" stroke-width="2"/>
+                  <circle cx="83.5" cy="58" r="8" fill="#0B182B" stroke="#F3C86B" stroke-width="2"/>
+                  <circle cx="104" cy="48" r="3" fill="#FFF4C2"/>
+                </svg>
+              </div>
+              <span class="insta-badge-dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </span>
+            </div>
+
+            <div class="insta-info">
+              <div class="insta-top-row">
+                <span class="insta-kicker">Diário de Bordo • Instagram</span>
+                <span class="insta-live-pill">Transparência &amp; Bastidores</span>
+              </div>
+              <h3>@fus.catrovaoazul</h3>
+              <p>
+                Acompanhe a preparação do Fusca, a compra dos doces e os registros da entrega natalina em tempo real.
+              </p>
+            </div>
+          </div>
+
+          <div class="insta-right">
+            <span class="insta-cta-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Seguir no Instagram</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Chamada Final -->
     <section class="section cta-section">
       <div class="container">
         <div class="glass-card spotlight-card cta-card reveal">
@@ -198,6 +330,19 @@
     <div class="container">
       <p class="footer-title">Projeto Natal Solidário • <span>Trovão Natalino</span></p>
       <p>Feito com carinho para multiplicar sorrisos neste Natal.</p>
+      <a
+        href="https://www.instagram.com/fus.catrovaoazul?knvt=Y2t4c3B1bnh4Zmdu"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-insta-link"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>@fus.catrovaoazul</span>
+      </a>
     </div>
   </footer>
 

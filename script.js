@@ -74,13 +74,11 @@ window.addEventListener('resize', () => {
 const trailSparks = [];
 const fallingStars = [];
 
-// Desenha uma estrela fina de 4 pontas (brilho natalino)
 function drawFourPointStar(ctx, x, y, size, alpha) {
   ctx.save();
   ctx.translate(x, y);
   ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
 
-  // Brilho suave central
   const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 2.2);
   grad.addColorStop(0, 'rgba(255, 248, 220, 0.95)');
   grad.addColorStop(0.45, 'rgba(243, 200, 107, 0.45)');
@@ -90,7 +88,6 @@ function drawFourPointStar(ctx, x, y, size, alpha) {
   ctx.arc(0, 0, size * 2.2, 0, Math.PI * 2);
   ctx.fill();
 
-  // Cruz fina de 4 pontas
   ctx.fillStyle = '#FFFDF5';
   ctx.beginPath();
   const inner = size * 0.16;
@@ -105,7 +102,6 @@ function drawFourPointStar(ctx, x, y, size, alpha) {
   ctx.restore();
 }
 
-// Curva de Bézier quadrática para o arco do Fusca
 function getArcPoint(t, p0, p1, p2) {
   const inv = 1 - t;
   return {
@@ -370,7 +366,6 @@ async function startMusic() {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AudioContextClass();
 
-      // Impede que o navegador suspenda a música sem o clique do usuário no botão
       audioCtx.onstatechange = () => {
         if (!userPaused && audioCtx && audioCtx.state === 'suspended') {
           audioCtx.resume().catch(() => {});
@@ -389,11 +384,10 @@ async function startMusic() {
       stepMelody();
     }
   } catch (err) {
-    // Caso o navegador exija interação inicial, mantém os listeners ativos
+    // Aguarda primeira interação caso o navegador bloqueie autoplay inicial
   }
 }
 
-// Única forma de parar a música: clique explícito no botão
 function stopMusicByButton() {
   userPaused = true;
   isPlaying = false;
@@ -432,7 +426,6 @@ function removeUnlockListeners() {
   });
 }
 
-// Clique exclusivo no botão da música (único gatilho que pausa ou retoma)
 musicBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   if (isPlaying) {
@@ -444,7 +437,6 @@ musicBtn.addEventListener('click', (e) => {
   }
 });
 
-// Garante que a música continue tocando ao voltar para a aba ou recarregar
 document.addEventListener('visibilitychange', () => {
   if (!userPaused && document.visibilityState === 'visible') {
     startMusic();
