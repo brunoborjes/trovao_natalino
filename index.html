@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natal Solidário | Trovão Natalino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Atmosfera de Fundo -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb orb-gold" id="orb-gold"></div>
+    <div class="ambient-orb orb-crimson"></div>
+    <div class="ambient-orb orb-fusca"></div>
+  </div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Neve em Camadas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Botão Flutuante de Música -->
+  <button id="music-toggle" class="music-pill" aria-label="Alternar trilha sonora de Natal">
+    <span class="eq-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="music-label">Trilha de Natal</span>
+  </button>
+
+  <!-- Hero com Voo do Fusca + Chuva de Estrelas -->
+  <header class="hero" id="hero-stage">
+    <!-- Canvas dedicado ao rastro dourado e estrelas finas caindo sobre o texto -->
+    <canvas id="magic-trail-canvas" aria-hidden="true"></canvas>
+
+    <!-- Fusca Trenó 100% Vetorial (SVG) -->
+    <div id="flying-fusca" class="flying-fusca" aria-hidden="true">
+      <svg viewBox="0 0 210 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Feixe do farol -->
+          <linearGradient id="headlightBeam" x1="142" y1="68" x2="208" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.85"/>
+            <stop offset="45%" stop-color="#F3C86B" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#F3C86B" stop-opacity="0"/>
+          </linearGradient>
+          <!-- Pintura Azul Metálica do Fusca -->
+          <linearGradient id="fuscaBodyGrad" x1="30" y1="36" x2="145" y2="82" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4A90E2"/>
+            <stop offset="50%" stop-color="#255FA8"/>
+            <stop offset="100%" stop-color="#13335E"/>
+          </linearGradient>
+          <radialGradient id="fuscaAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(88 60) scale(65 36)">
+            <stop stop-color="#F3C86B" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#F3C86B" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Aura dourada ao redor do carro -->
+        <ellipse cx="88" cy="60" rx="65" ry="36" fill="url(#fuscaAura)"/>
+
+        <!-- Feixe de luz do farol -->
+        <polygon points="141,65 208,46 208,84 141,72" fill="url(#headlightBeam)"/>
+
+        <!-- Bagageiro no teto + Doces e Presentes -->
+        <g class="roof-rack">
+          <!-- Bengala doce (Candy Cane) -->
+          <path d="M66 36V23C66 19.5 71 19.5 71 23" stroke="#FF4D5E" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M66 31V27" stroke="#FFFFFF" stroke-width="2.6"/>
+          <!-- Caixas de doces e presentes -->
+          <rect x="72" y="24" width="13" height="12" rx="2" fill="#D93848" stroke="#F3C86B" stroke-width="0.9"/>
+          <line x1="78.5" y1="24" x2="78.5" y2="36" stroke="#F3C86B" stroke-width="1.2"/>
+          <rect x="86" y="21" width="12" height="15" rx="2" fill="#2E8B57" stroke="#F3C86B" stroke-width="0.9"/>
+          <line x1="92" y1="21" x2="92" y2="36" stroke="#F3C86B" stroke-width="1.2"/>
+          <rect x="99" y="26" width="11" height="10" rx="2" fill="#F3C86B"/>
+          <!-- Grade do bagageiro -->
+          <line x1="65" y1="36" x2="112" y2="36" stroke="#F3C86B" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="70" y1="36" x2="68" y2="39" stroke="#F3C86B" stroke-width="1.3"/>
+          <line x1="107" y1="36" x2="109" y2="39" stroke="#F3C86B" stroke-width="1.3"/>
+        </g>
+
+        <!-- Carroceria do Fusca -->
+        <path d="M32 74C32 61 40 54 51 53C57 40 70 35 88 35C105 35 117 41 123 53C135 54 143 61 143 74V78H130C130 70.5 124 64.5 116.5 64.5C109 64.5 103 70.5 103 78H71C71 70.5 65 64.5 57.5 64.5C50 64.5 44 70.5 44 78H32V74Z" fill="url(#fuscaBodyGrad)" stroke="#F3C86B" stroke-width="1.4" stroke-opacity="0.8"/>
+
+        <!-- Janelas -->
+        <path d="M59 52C63 43 72 39 85 39V52H59Z" fill="#0B182B" fill-opacity="0.82" stroke="#8AB8F0" stroke-width="0.7" stroke-opacity="0.4"/>
+        <path d="M89 39C101 39 110 43 114 52H89V39Z" fill="#0B182B" fill-opacity="0.82" stroke="#8AB8F0" stroke-width="0.7" stroke-opacity="0.4"/>
+
+        <!-- Pisca-pisca natalino na lateral -->
+        <circle cx="48" cy="60" r="1.4" fill="#FF5964"/>
+        <circle cx="62" cy="58" r="1.4" fill="#F3C86B"/>
+        <circle cx="78" cy="57" r="1.4" fill="#4ADE80"/>
+        <circle cx="94" cy="57" r="1.4" fill="#FF5964"/>
+        <circle cx="110" cy="58" r="1.4" fill="#F3C86B"/>
+        <circle cx="124" cy="60" r="1.4" fill="#4ADE80"/>
+
+        <!-- Para-choques cromados -->
+        <rect x="27" y="74" width="10" height="4" rx="2" fill="#E6EEF8"/>
+        <rect x="138" y="74" width="10" height="4" rx="2" fill="#E6EEF8"/>
+
+        <!-- Farol dianteiro brilhante -->
+        <circle cx="141" cy="68" r="3.6" fill="#FFF9DB"/>
+        <circle cx="141" cy="68" r="7" fill="#F3C86B" fill-opacity="0.45"/>
+
+        <!-- Rodas com calota clássica -->
+        <circle cx="57.5" cy="78" r="10.5" fill="#091322" stroke="#D9E4F5" stroke-width="1.6"/>
+        <circle cx="57.5" cy="78" r="4.5" fill="#F3C86B" fill-opacity="0.85"/>
+        <circle cx="116.5" cy="78" r="10.5" fill="#091322" stroke="#D9E4F5" stroke-width="1.6"/>
+        <circle cx="116.5" cy="78" r="4.5" fill="#F3C86B" fill-opacity="0.85"/>
+      </svg>
+    </div>
+
+    <div class="container hero-content">
+      <span class="eyebrow reveal">Natal Solidário</span>
+
+      <h1 class="reveal">
+        O <em>Trovão Natalino</em> vai espalhar doçura neste Natal
+      </h1>
+
+      <p class="subtitle reveal">
+        Nosso clássico Fusca azul vai ganhar luzes, espírito natalino e um bagageiro repleto de doces para transformar a noite das crianças. Qualquer gesto ajuda a manter essa magia viva.
+      </p>
+
+      <div class="hero-actions reveal">
+        <!-- Substitua o href pelo link oficial da sua vaquinha -->
+        <a href="https://www.vakinha.com.br/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Contribuir na Vaquinha
+        </a>
+        <a href="#missao" class="btn-secondary">Conhecer a história</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="missao" class="section">
+      <div class="container">
+        <div class="glass-card spotlight-card reveal">
+          <div class="editorial-header">
+            <span class="section-kicker">Sobre a ação</span>
+            <h2>A magia do Natal sobre quatro rodas</h2>
+          </div>
+
+          <div class="story-text">
+            <p>
+              O Natal mora nos detalhes simples — no som inconfundível do motor chegando na esquina e no brilho nos olhos de uma criança ao receber um pacote preparado com carinho.
+            </p>
+            <p>
+              Neste ano, o <strong>Trovão Natalino</strong> vai percorrer as ruas entregando doces e alegria. Não há valor mínimo nem sugestão fixa: cada contribuição vira bala, chocolate, pirulito e sorrisos sinceros.
+            </p>
+          </div>
+
+          <div class="divider-line"></div>
+
+          <div class="pillars">
+            <div class="pillar">
+              <span class="pillar-num">01.</span>
+              <h3>100% em Doces</h3>
+              <p>Todo o valor arrecadado será destinado integralmente à compra de guloseimas para as crianças.</p>
+            </div>
+
+            <div class="pillar">
+              <span class="pillar-num">02.</span>
+              <h3>Doação Livre</h3>
+              <p>Sem valores estipulados. Você contribui exatamente com o que sentir no coração.</p>
+            </div>
+
+            <div class="pillar">
+              <span class="pillar-num">03.</span>
+              <h3>Entrega Especial</h3>
+              <p>O Fusca azul sairá iluminado para entregar pessoalmente cada lembrança pelas ruas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="glass-card spotlight-card cta-card reveal">
+          <span class="section-kicker">Corrente do bem</span>
+          <h2>Ajude a encher o Trovão Natalino</h2>
+          <p>
+            Acesse nossa vaquinha on-line oficial e faça parte dessa noite inesquecível. Cada gesto conta.
+          </p>
+          <!-- Substitua o href pelo link oficial da sua vaquinha -->
+          <a href="https://www.vakinha.com.br/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-large">
+            Acessar Vaquinha On-line
+          </a>
+          <span class="cta-note">Ambiente seguro • Redirecionamento para a campanha oficial</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-title">Projeto Natal Solidário • <span>Trovão Natalino</span></p>
+      <p>Feito com carinho para multiplicar sorrisos neste Natal.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
