@@ -260,7 +260,38 @@ const observer = new IntersectionObserver(
 revealElements.forEach((el) => observer.observe(el));
 
 // ==========================================
-// 5. CAIXINHA DE MÚSICA NATALINA (INICIA AO ACESSAR E SÓ PARA NO BOTÃO)
+// 5. COPIAR CHAVE PIX
+// ==========================================
+const copyPixBtn = document.getElementById('copy-pix-btn');
+const copyPixLabel = document.getElementById('copy-pix-label');
+const pixKeyEl = document.getElementById('pix-key');
+
+if (copyPixBtn && pixKeyEl) {
+  copyPixBtn.addEventListener('click', async () => {
+    const pixValue = pixKeyEl.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(pixValue);
+    } catch {
+      const tempInput = document.createElement('input');
+      tempInput.value = pixValue;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+    }
+
+    copyPixBtn.classList.add('copied');
+    copyPixLabel.textContent = 'Chave Pix Copiada!';
+
+    setTimeout(() => {
+      copyPixBtn.classList.remove('copied');
+      copyPixLabel.textContent = 'Copiar Chave Pix';
+    }, 2800);
+  });
+}
+
+// ==========================================
+// 6. CAIXINHA DE MÚSICA NATALINA (INICIA AO ACESSAR E SÓ PARA NO BOTÃO)
 // ==========================================
 const musicBtn = document.getElementById('music-toggle');
 const musicLabel = document.getElementById('music-label');
